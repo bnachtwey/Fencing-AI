@@ -16,3 +16,7 @@ squid-claude.d/
 squid-opencode.d/
 squid-mammouth.d/
 squid-pi.dev.d/
+
+# testing env files
+env.mammouth-FAI
+env.mammouth-debsetup
