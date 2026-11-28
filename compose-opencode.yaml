@@ -48,6 +48,7 @@ services:
       SQUIDLOG: ${SQUIDLOG}
     volumes:
       - ./squid-opencode.conf:/etc/squid/squid.conf.template:ro,Z
+      - ./squid-opencode.d:/etc/squid/dynamic:Z
       - ${SQUIDLOG_DIR}:${SQUIDLOG}:Z
     # Only "opencode" shares the "isolated" network with this service, and
     # "isolated" has no route to the host or outside world, so ${PROXY_PORT}

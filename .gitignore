@@ -12,3 +12,7 @@ claude-squid-logs/
 opencode-squid-logs/
 mammouth-squid-logs/
 pi.dev-squid-logs/
+squid-claude.d/
+squid-opencode.d/
+squid-mammouth.d/
+squid-pi.dev.d/

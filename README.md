@@ -102,6 +102,19 @@ When a required request is blocked, find its `TCP_DENIED` line and add only the 
 
 The configs allow HTTPS CONNECT on port 443 only. They do not inspect encrypted request paths or content; the allowlist is hostname-based.
 
+## Managing the allowlist at runtime
+
+Use `fence-acl.sh` to allow or block domains, list the dynamic allowlist, or inspect recently blocked hosts:
+
+```sh
+sh fence-acl.sh AGENT allow DOMAIN [--exact]
+sh fence-acl.sh AGENT block DOMAIN
+sh fence-acl.sh AGENT list
+sh fence-acl.sh AGENT blocked [N]
+```
+
+Changes are applied by sending SIGHUP to the proxy container. The corresponding stack must be running for changes to be applied. Runtime allowlist files are not tracked in git.
+
 ## UID/GID and Podman
 
 The agent containers run as non-root users with `HOST_UID`/`HOST_GID` mapped through `userns_mode: keep-id`, so files created in mounted project and home directories are usable by the host user. The Squid containers similarly use `SQUID_UID`/`SQUID_GID` from the env files so their bind-mounted log files are host-readable. Adjust these values for your host if needed.
