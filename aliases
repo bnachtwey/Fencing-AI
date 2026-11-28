@@ -1,4 +1,4 @@
-alias run-claude='  podman-compose -p claude   --env-file env.claude   -f compose-claude.yaml   run --rm claude'
-alias run-opencode='podman-compose -p opencode --env-file env.opencode -f compose-opencode.yaml run --rm opencode'
-alias run-mammouth='podman-compose -p mammouth --env-file env.mammouth -f compose-mammouth.yaml run --build --rm mammouth'
-alias run-pi='podman-compose -p pi-dev --env-file env.pi.dev -f compose-pi.dev.yaml run --build --rm pi'
+alias run-claude='sh run-stack.sh claude env.claude compose-claude.yaml claude --rm'
+alias run-opencode='sh run-stack.sh opencode env.opencode compose-opencode.yaml opencode --rm'
+alias run-mammouth='sh run-stack.sh mammouth env.mammouth compose-mammouth.yaml mammouth --build --rm'
+alias run-pi='sh run-stack.sh pi-dev env.pi.dev compose-pi.dev.yaml pi --build --rm'

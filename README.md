@@ -34,19 +34,19 @@ Run commands from the repository directory. Build and start an interactive sessi
 
 ```sh
 # Claude Code
-podman-compose -p claude --env-file env.claude -f compose-claude.yaml run --build --rm claude
+sh run-stack.sh claude env.claude compose-claude.yaml claude --build --rm
 
 # OpenCode
-podman-compose -p opencode --env-file env.opencode -f compose-opencode.yaml run --build --rm opencode
+sh run-stack.sh opencode env.opencode compose-opencode.yaml opencode --build --rm
 
 # Mammouth Code
-podman-compose -p mammouth --env-file env.mammouth -f compose-mammouth.yaml run --build --rm mammouth
+sh run-stack.sh mammouth env.mammouth compose-mammouth.yaml mammouth --build --rm
 
 # pi.dev
-podman-compose -p pi-dev --env-file env.pi.dev -f compose-pi.dev.yaml run --build --rm pi
+sh run-stack.sh pi-dev env.pi.dev compose-pi.dev.yaml pi --build --rm
 ```
 
-The shell aliases in `aliases` provide `run-claude`, `run-opencode`, `run-mammouth`, and `run-pi` shortcuts. Source that file in your shell if you want to use them.
+`run-stack.sh` tears down the selected Compose project when the agent exits or is interrupted, so its Squid proxy does not remain running. The shell aliases in `aliases` provide `run-claude`, `run-opencode`, `run-mammouth`, and `run-pi` shortcuts with the same cleanup behavior. Source that file in your shell if you want to use them.
 
 The work directory and home directories are bind-mounted from the host. Set `WORK_DIR` and the relevant `*_HOME_DIR` in the selected env file before launching if the defaults are not suitable. Authenticate the agent inside its sandbox; its home mount preserves credentials and settings between runs.
 
