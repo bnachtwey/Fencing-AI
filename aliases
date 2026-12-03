@@ -1,4 +1,4 @@
-alias run-claude='sh run-stack.sh claude env.claude compose-claude.yaml claude --rm'
-alias run-opencode='sh run-stack.sh opencode env.opencode compose-opencode.yaml opencode --rm'
+alias run-claude='sh run-stack.sh claude env.claude compose-claude.yaml claude --build --rm'
+alias run-opencode='sh run-stack.sh opencode env.opencode compose-opencode.yaml opencode --build --rm'
 alias run-mammouth='sh run-stack.sh mammouth env.mammouth compose-mammouth.yaml mammouth --build --rm'
 alias run-pi='sh run-stack.sh pi-dev env.pi.dev compose-pi.dev.yaml pi --build --rm'
