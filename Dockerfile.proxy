@@ -17,5 +17,7 @@ RUN set -eu; \
 COPY entrypoint-proxy.sh /usr/local/bin/entrypoint.sh
 RUN chmod 755 /usr/local/bin/entrypoint.sh
 
+RUN mkdir -p /run/squid && chown squid:squid /run/squid
+
 ENTRYPOINT ["/usr/local/bin/entrypoint.sh"]
 CMD ["squid", "-N", "-f", "/tmp/squid.conf"]
