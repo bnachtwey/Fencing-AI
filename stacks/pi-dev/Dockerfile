@@ -33,7 +33,7 @@ RUN mkdir -p /etc/skel \
  && printf 'alias ll="ls -la"\n' > /etc/skel/.bashrc \
  && printf '[ -f ~/.bashrc ] && . ~/.bashrc\n' > /etc/skel/.bash_profile
 
-COPY entrypoint-pi.dev.sh /usr/local/bin/entrypoint.sh
+COPY entrypoint.sh /usr/local/bin/entrypoint.sh
 RUN chmod 755 /usr/local/bin/entrypoint.sh
 
 ENV HOME=/home/pi

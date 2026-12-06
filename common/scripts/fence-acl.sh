@@ -1,23 +1,30 @@
 #!/bin/sh
 # Usage:
-#   fence-acl.sh AGENT allow DOMAIN [--exact]
-#   fence-acl.sh AGENT block DOMAIN
-#   fence-acl.sh AGENT list
-#   fence-acl.sh AGENT blocked [N]
+#   fence-acl.sh STACK allow DOMAIN [--exact]
+#   fence-acl.sh STACK block DOMAIN
+#   fence-acl.sh STACK list
+#   fence-acl.sh STACK blocked [N]
 set -u
 
 if [ "$#" -lt 2 ]; then
-    echo "Usage: $0 AGENT {allow|block|list|blocked} [DOMAIN] [--exact]" >&2
+    echo "Usage: $0 STACK {allow|block|list|blocked} [DOMAIN] [--exact]" >&2
     exit 2
 fi
 
-agent=$1
+stack=$1
 action=$2
 domain=${3:-}
 mode=${4:-}
 
 script_dir=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
-env_file="${script_dir}/env.${agent}"
+repo_dir=$(CDPATH= cd -- "${script_dir}/../.." && pwd)
+stack_dir="${repo_dir}/stacks/${stack}"
+env_file="${stack_dir}/env"
+
+case "$stack" in
+    claude-code|mammouth|opencode|pi-dev) ;;
+    *) echo "ERROR: unknown stack '${stack}'" >&2; exit 2 ;;
+esac
 
 if [ ! -f "${env_file}" ]; then
     echo "ERROR: env file ${env_file} not found" >&2
@@ -29,7 +36,10 @@ set -a
 . "${env_file}"
 set +a
 
-allow_dir="${script_dir}/squid-${agent}.d"
+# Resolve relative log paths from the stack, just as Compose does.
+cd "${stack_dir}" || exit 1
+
+allow_dir="${stack_dir}/squid.d"
 allow_file="${allow_dir}/allowlist.conf"
 backup_file="${allow_file}.bak"
 lock_file="${allow_dir}/.lock"
@@ -161,7 +171,7 @@ case "${action}" in
                  host = $7
                  sub(/:[0-9]+$/, "", host)
                  sub(/^[a-z]+:\/\//, "", host)
-                 sub(/\/.*$/, "", host)
+                 sub(/\/.*/, "", host)
                  n[host]++
                  last[host] = $1
              }

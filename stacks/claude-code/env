@@ -1,9 +1,11 @@
-# Container names (use a distinct podman-compose project, e.g. -p pi-dev)
-PI_CONTAINER_NAME=pi-sandbox
-PROXY_CONTAINER_NAME=pi-dev-proxy
+# Container names
+CLAUDE_CONTAINER_NAME=claude-sandbox
+PROXY_CONTAINER_NAME=claude-proxy
 
 # Networking
 PROXY_PORT=3128
+# Fixed proxy address on the isolated network (10.89.6.0/24).
+CLAUDE_PROXY_IP=10.89.6.7
 
 # Host UID/GID used by userns_mode
 HOST_UID=59999
@@ -14,12 +16,9 @@ SQUID_UID=31
 SQUID_GID=31
 
 # Bind-mount paths (relative to this directory)
-WORK_DIR=./work
-PI_HOME_DIR=./pi.dev-home
-SQUIDLOG_DIR=./pi.dev-squid-logs
+WORK_DIR=../../work
+CLAUDE_HOME_DIR=./home
+SQUIDLOG_DIR=./logs
 
 # Squid log directory inside the proxy container
 SQUIDLOG=/squid-logs
-
-# Pin the npm release; update to a reviewed version and rebuild.
-PI_VERSION=1.6.0

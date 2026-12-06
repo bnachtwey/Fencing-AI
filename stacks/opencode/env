@@ -14,9 +14,9 @@ SQUID_UID=31
 SQUID_GID=31
 
 # Bind-mount paths (relative to this directory)
-WORK_DIR=./work
-OPENCODE_HOME_DIR=./opencode-home
-SQUIDLOG_DIR=./opencode-squid-logs
+WORK_DIR=../../work
+OPENCODE_HOME_DIR=./home
+SQUIDLOG_DIR=./logs
 
 # Squid log directory (default: /squidlog)
 SQUIDLOG=/squid-logs

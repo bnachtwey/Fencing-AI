@@ -1,10 +1,14 @@
 #!/bin/sh
 set -eu
 
-COMPOSE_FILE="${COMPOSE_FILE:-compose-claude.yaml}"
+SCRIPT_DIR=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+COMPOSE_FILE="${COMPOSE_FILE:-${SCRIPT_DIR}/stacks/claude-code/compose.yaml}"
+ENV_FILE="${ENV_FILE:-${SCRIPT_DIR}/stacks/claude-code/env}"
 PODMAN_COMPOSE="${PODMAN_COMPOSE:-podman-compose}"
 
-podman_compose() { "$PODMAN_COMPOSE" -f "$COMPOSE_FILE" "$@"; }
+podman_compose() {
+        "$PODMAN_COMPOSE" -p claude --env-file "$ENV_FILE" -f "$COMPOSE_FILE" "$@"
+}
 
 # 1. Tear down compose stack, remove containers, pods and networks
 podman_compose down --remove-orphans 2>/dev/null || true

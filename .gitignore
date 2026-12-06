@@ -1,21 +1,13 @@
 #
 **/claude.json
 
-# pod's work and home folders
-claude-home/
-opencode-home/
-mammouth-home/
-pi.dev-home/
-work/
-squid-logs/
-claude-squid-logs/
-opencode-squid-logs/
-mammouth-squid-logs/
-pi.dev-squid-logs/
-squid-claude.d/
-squid-opencode.d/
-squid-mammouth.d/
-squid-pi.dev.d/
+# Stack runtime state (credentials, logs, dynamic ACLs)
+/stacks/*/home/
+/stacks/*/logs/
+/stacks/*/squid.d/
+
+# Shared project mount
+/work/
 
 # testing env files
 env.mammouth-FAI
