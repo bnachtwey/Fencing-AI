@@ -20,3 +20,4 @@ squid-pi.dev.d/
 # testing env files
 env.mammouth-FAI
 env.mammouth-debsetup
+*FAI*
