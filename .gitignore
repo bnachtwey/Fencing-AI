@@ -13,3 +13,4 @@
 env.mammouth-FAI
 env.mammouth-debsetup
 *FAI*
+test/
